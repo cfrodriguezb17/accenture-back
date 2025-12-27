@@ -46,11 +46,11 @@ public class FranquiciaService {
         productoRepository.deleteById(productoId);
     }
 
-    public void modificaStock(Long productoId, Integer nuevoStock) {
+    public Producto modificarStock(Long productoId, Integer nuevoStock) {
         Producto producto = productoRepository.findById(productoId)
                 .orElseThrow(() -> new RuntimeException("Producto no encontrado"));
         producto.setStock(nuevoStock);
-        productoRepository.save(producto);
+        return productoRepository.save(producto);
     }
 
 }
