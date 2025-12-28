@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
+import com.prueba.franquicias.dto.*;
 
 @RestController
 @RequestMapping("/api/v1/franquicias")
@@ -16,21 +17,19 @@ public class FranquiciaController {
     private FranquiciaService service;
 
     @PostMapping
-    public ResponseEntity<Franquicia> crearFranquicia(@RequestBody Map<String, String> body) {
-        return ResponseEntity.ok(service.agregarFranquicia(body.get("nombre")));
+    public ResponseEntity<Franquicia> crearFranquicia(@RequestBody FranquiciaDto dto) {
+        return ResponseEntity.ok(service.agregarFranquicia(dto.getNombre()));
     }
 
     @PostMapping("/{id}/sucursales")
-    public ResponseEntity<Sucursal> crearSucursal(@PathVariable Long id, @RequestBody Map<String, String> body) {
-        return ResponseEntity.ok(service.agregarSucursal(id, body.get("nombre")));
+    public ResponseEntity<Sucursal> crearSucursal(@PathVariable Long id, @RequestBody SucursalDto dto) {
+        return ResponseEntity.ok(service.agregarSucursal(id, dto.getNombre()));
     }
 
     @PostMapping("/sucursales/{idSucursal}/productos")
     public ResponseEntity<Producto> crearProducto(@PathVariable Long idSucursal,
-            @RequestBody Map<String, String> body) {
-        String nombre = (String) body.get("nombre");
-        Integer stock = Integer.parseInt((String) body.get("stock"));
-        return ResponseEntity.ok(service.agregarProducto(idSucursal, nombre, stock));
+            @RequestBody ProductoDto dto) {
+        return ResponseEntity.ok(service.agregarProducto(idSucursal, dto.getNombre(), dto.getStock()));
     }
 
     @DeleteMapping("/productos/{idProducto}")
@@ -41,7 +40,7 @@ public class FranquiciaController {
 
     @PatchMapping("/productos/{idProducto}/stock")
     public ResponseEntity<Producto> modificarStock(@PathVariable Long idProducto,
-            @RequestBody Map<String, Integer> body) {
-        return ResponseEntity.ok(service.modificarStock(idProducto, body.get("stock")));
+            @RequestBody ProductoDto dto) {
+        return ResponseEntity.ok(service.modificarStock(idProducto, dto.getStock()));
     }
 }
