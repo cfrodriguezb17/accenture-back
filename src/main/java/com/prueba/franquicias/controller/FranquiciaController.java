@@ -48,4 +48,23 @@ public class FranquiciaController {
     public ResponseEntity<List<Producto>> reporteMaxStock(@PathVariable Long idFranquicia) {
         return ResponseEntity.ok(service.obtenerProductosMayorStock(idFranquicia));
     }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<Franquicia> modificarNombreFranquicia(@PathVariable Long id,
+            @RequestBody FranquiciaDto dto) {
+        return ResponseEntity.ok(service.modificarNombreFranquicia(id, dto.getNombre()));
+    }
+
+    @PatchMapping("/sucursales/{idSucursal}")
+    public ResponseEntity<Sucursal> modificarNombreSucursal(@PathVariable Long idSucursal,
+            @RequestBody SucursalDto dto) {
+        return ResponseEntity.ok(service.modificarNombreSucursal(idSucursal, dto.getNombre()));
+    }
+
+    @PatchMapping("/productos/{idProducto}/nombre")
+    public ResponseEntity<Producto> modificarNombreProducto(@PathVariable Long idProducto,
+            @RequestBody ProductoDto dto) {
+        return ResponseEntity.ok(service.modificarNombreProducto(idProducto, dto.getNombre()));
+    }
+
 }
