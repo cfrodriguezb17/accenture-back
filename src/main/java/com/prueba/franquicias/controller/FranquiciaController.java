@@ -43,4 +43,9 @@ public class FranquiciaController {
             @RequestBody ProductoDto dto) {
         return ResponseEntity.ok(service.modificarStock(idProducto, dto.getStock()));
     }
+
+    @GetMapping("/{idFranquicia}/reporte-max-stock")
+    public ResponseEntity<List<Producto>> reporteMaxStock(@PathVariable Long idFranquicia) {
+        return ResponseEntity.ok(service.obtenerProductosMayorStock(idFranquicia));
+    }
 }

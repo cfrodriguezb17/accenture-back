@@ -53,4 +53,8 @@ public class FranquiciaService {
         return productoRepository.save(producto);
     }
 
+    public List<Producto> obtenerProductosMayorStock(Long franquiciaId) {
+        return productoRepository.findTopStockProductByFranquicia(franquiciaId);
+    }
+
 }
