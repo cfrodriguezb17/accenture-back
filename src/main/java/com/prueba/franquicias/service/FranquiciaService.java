@@ -5,6 +5,7 @@ import com.prueba.franquicias.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.prueba.franquicias.exception.NotFoundException;
 
 import java.util.List;
 
@@ -25,7 +26,7 @@ public class FranquiciaService {
 
     public Sucursal agregarSucursal(Long franquiciaId, String nombreSucursal) {
         Franquicia franquicia = franquiciaRepository.findById(franquiciaId)
-                .orElseThrow(() -> new RuntimeException("Franquicia no encontrada"));
+                .orElseThrow(() -> new NotFoundException("Franquicia no encontrada"));
         Sucursal sucursal = new Sucursal();
         sucursal.setNombre(nombreSucursal);
         sucursal.setFranquicia(franquicia);
@@ -34,7 +35,7 @@ public class FranquiciaService {
 
     public Producto agregarProducto(Long sucursalId, String nombre, int stock) {
         Sucursal sucursal = sucursalRepository.findById(sucursalId)
-                .orElseThrow(() -> new RuntimeException("Sucursal no encontrada"));
+                .orElseThrow(() -> new NotFoundException("Sucursal no encontrada"));
         Producto producto = new Producto();
         producto.setNombre(nombre);
         producto.setStock(stock);
@@ -48,7 +49,7 @@ public class FranquiciaService {
 
     public Producto modificarStock(Long productoId, Integer nuevoStock) {
         Producto producto = productoRepository.findById(productoId)
-                .orElseThrow(() -> new RuntimeException("Producto no encontrado"));
+                .orElseThrow(() -> new NotFoundException("Producto no encontrado"));
         producto.setStock(nuevoStock);
         return productoRepository.save(producto);
     }
